@@ -1,0 +1,15 @@
+{
+  "set_aside_by_referee": [
+    {
+      "id": "c8",
+      "why": "R9 permits the freeze; code correctly freezes for 2 months at 500 cents. Check's money_total_cents of 0 conflicts with the stated 500-cent fee.",
+      "attempt": 2
+    },
+    {
+      "id": "c1",
+      "why": "R1 cooling-off refund of 15000 cents exceeds the $100 approval limit (R2 inclusive=false), so needs_approval should be true; code is right, check is wrong.",
+      "attempt": 3
+    }
+  ],
+  "off_schema": []
+}
