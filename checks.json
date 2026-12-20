@@ -649,6 +649,5 @@
       }
     }
   ],
-  "examiner_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-  "focus": "R1, R2"
+  "examiner_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
 }
