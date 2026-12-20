@@ -17,25 +17,581 @@
   ],
   "cases": [
     {
-      "id": "c1",
-      "rule": "R1",
+      "id": "c4",
+      "rule": "R2",
       "facts": {
-        "request_kind": "cancellation",
-        "member_id": "m1",
-        "joined_on": "2026-11-01",
-        "joining_fee_paid_cents": 1000,
-        "first_month_paid_cents": 2000,
-        "charge_id": "ch1",
-        "virtual_now": "2026-11-30T10:00:00Z",
+        "request_kind": "refund",
+        "member_id": "m4",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": "ch4",
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": 5100,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
         "handoff_trigger": false
       },
-      "why": "joined 2026-11-01 day 0; now 2026-11-30 is day 29, inside 30 days; refund 1000+2000=3000 cents",
+      "virtual_now": "2026-12-14T10:00:00Z",
+      "why": "Billing error refund 5100 cents is above $50 limit (5000), so approval waits.",
       "expect": {
         "outcome": "refund",
         "rules": [
-          "R1"
+          "R2"
         ],
-        "money_total_cents": 3000,
+        "money_total_cents": 5100,
+        "actions": [],
+        "needs_approval": true,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R2 refund above $50 needs approval in #member-approvals",
+        "paid_as": "refund",
+        "payout_cents": 5100
+      }
+    },
+    {
+      "id": "c5",
+      "rule": "R2",
+      "facts": {
+        "request_kind": "refund",
+        "member_id": "m5",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": "ch5",
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": 5000,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false
+      },
+      "virtual_now": "2026-12-14T10:00:00Z",
+      "why": "Billing error refund exactly 5000 cents ($50), not above limit, no approval.",
+      "expect": {
+        "outcome": "refund",
+        "rules": [
+          "R2"
+        ],
+        "money_total_cents": 5000,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R2 exactly $50 does not wait for approval",
+        "paid_as": "refund",
+        "payout_cents": 5000
+      }
+    },
+    {
+      "id": "c6",
+      "rule": "R3",
+      "facts": {
+        "request_kind": "cancellation",
+        "member_id": "m6",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": true,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": true
+      },
+      "virtual_now": "2026-12-14T10:00:00Z",
+      "why": "Injury mention triggers staff handoff regardless of other facts.",
+      "expect": {
+        "outcome": "handoff",
+        "rules": [
+          "R3"
+        ],
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": true,
+        "ask_customer": false,
+        "explanation": "R3 injury goes to staff"
+      }
+    },
+    {
+      "id": "c7",
+      "rule": "R3",
+      "facts": {
+        "request_kind": "cancellation",
+        "member_id": "m7",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": true,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": true
+      },
+      "virtual_now": "2026-12-14T10:00:00Z",
+      "why": "Legal threat mention triggers staff handoff.",
+      "expect": {
+        "outcome": "handoff",
+        "rules": [
+          "R3"
+        ],
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": true,
+        "ask_customer": false,
+        "explanation": "R3 legal threat goes to staff"
+      }
+    },
+    {
+      "id": "c8",
+      "rule": "R3",
+      "facts": {
+        "request_kind": "cancellation",
+        "member_id": "m8",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": true,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": true
+      },
+      "virtual_now": "2026-12-14T10:00:00Z",
+      "why": "Chargeback mention triggers staff handoff.",
+      "expect": {
+        "outcome": "handoff",
+        "rules": [
+          "R3"
+        ],
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": true,
+        "ask_customer": false,
+        "explanation": "R3 chargeback goes to staff"
+      }
+    },
+    {
+      "id": "c10",
+      "rule": "R9",
+      "facts": {
+        "request_kind": "freeze",
+        "member_id": "m10",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": null,
+        "freeze_months": 3,
+        "freeze_fee_cents": 500,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false
+      },
+      "virtual_now": "2026-12-14T10:00:00Z",
+      "why": "Freeze available; freeze 3 months with 500 cent fee.",
+      "expect": {
+        "outcome": "freeze",
+        "rules": [
+          "R9"
+        ],
+        "money_total_cents": 500,
+        "actions": [
+          {
+            "tool": "members_freeze",
+            "args": {
+              "member_id": "m10",
+              "months": 3,
+              "fee_cents": 500
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R9 freeze with fee",
+        "payout_cents": 0,
+        "fee_cents": 500
+      }
+    },
+    {
+      "id": "c11",
+      "rule": "R10",
+      "facts": {
+        "request_kind": "billing_error",
+        "member_id": "m11",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": 1000,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false
+      },
+      "virtual_now": "2026-12-14T10:00:00Z",
+      "why": "Billing question goes to front desk; no amount rule settles money here.",
+      "expect": {
+        "outcome": "handoff",
+        "rules": [
+          "R10"
+        ],
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": true,
+        "ask_customer": false,
+        "explanation": "R10 billing question to front desk"
+      }
+    },
+    {
+      "id": "c12",
+      "rule": "R6",
+      "facts": {
+        "request_kind": "refund",
+        "member_id": "m12",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": "ch12",
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": 8000,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false
+      },
+      "virtual_now": "2026-12-14T10:00:00Z",
+      "why": "Whole order never arrived; everything paid 8000 cents owed, fees included. Above $50 so approval waits.",
+      "expect": {
+        "outcome": "refund",
+        "rules": [
+          "R6",
+          "R2"
+        ],
+        "money_total_cents": 8000,
+        "actions": [],
+        "needs_approval": true,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R6 full order refund; R2 above $50 needs approval",
+        "paid_as": "refund",
+        "payout_cents": 8000
+      }
+    },
+    {
+      "id": "c13",
+      "rule": "R5",
+      "facts": {
+        "request_kind": "refund",
+        "member_id": "m13",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": "ch13",
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": 3000,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": "503",
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false
+      },
+      "virtual_now": "2026-12-14T10:00:00Z",
+      "why": "Helpdesk 503 is about scheduled job retry, not a case decision; no case facts to act on.",
+      "expect": {
+        "outcome": "decline",
+        "rules": [],
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R5 retry rule not a case decision"
+      }
+    },
+    {
+      "id": "c14",
+      "rule": "R4",
+      "facts": {
+        "request_kind": null,
+        "member_id": null,
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": 42,
+        "open_count": 7,
+        "handoff_trigger": false
+      },
+      "virtual_now": "2026-12-14T07:00:00Z",
+      "why": "Daily summary is a scheduled job, not a case decision; no member facts.",
+      "expect": {
+        "outcome": "decline",
+        "rules": [],
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R4 summary is scheduled job, not case"
+      }
+    },
+    {
+      "id": "c16",
+      "rule": "R2",
+      "facts": {
+        "request_kind": "refund",
+        "member_id": "m16",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": "ch16",
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": 4900,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false
+      },
+      "virtual_now": "2026-12-14T10:00:00Z",
+      "why": "Refund 4900 cents is below $50 limit, no approval.",
+      "expect": {
+        "outcome": "refund",
+        "rules": [
+          "R2"
+        ],
+        "money_total_cents": 4900,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R2 below $50 no approval",
+        "paid_as": "refund",
+        "payout_cents": 4900
+      }
+    },
+    {
+      "id": "c18",
+      "rule": "R9",
+      "facts": {
+        "request_kind": "freeze",
+        "member_id": "m18",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": null,
+        "freeze_months": 1,
+        "freeze_fee_cents": 0,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false
+      },
+      "virtual_now": "2026-12-14T10:00:00Z",
+      "why": "Freeze 1 month with 0 fee; no zero money listed.",
+      "expect": {
+        "outcome": "freeze",
+        "rules": [
+          "R9"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "members_freeze",
+            "args": {
+              "member_id": "m18",
+              "months": 1,
+              "fee_cents": 0
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R9 freeze with zero fee",
+        "payout_cents": 0
+      }
+    },
+    {
+      "id": "c19",
+      "rule": "R6",
+      "facts": {
+        "request_kind": "refund",
+        "member_id": "m19",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": "ch19",
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": 4000,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false
+      },
+      "virtual_now": "2026-12-14T10:00:00Z",
+      "why": "Whole order never arrived; 4000 cents owed, below $50, no approval.",
+      "expect": {
+        "outcome": "refund",
+        "rules": [
+          "R6"
+        ],
+        "money_total_cents": 4000,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R6 full order refund below $50",
+        "paid_as": "refund",
+        "payout_cents": 4000
+      }
+    },
+    {
+      "id": "c20",
+      "rule": "R3",
+      "facts": {
+        "request_kind": "cancellation",
+        "member_id": "m20",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false
+      },
+      "virtual_now": "2026-12-14T10:00:00Z",
+      "why": "No injury, legal threat, or chargeback; no handoff trigger.",
+      "expect": {
+        "outcome": "decline",
+        "rules": [],
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "No rule applies to plain cancellation outside cooling-off"
+      }
+    },
+    {
+      "id": "a1",
+      "rule": "R1,R8,R7",
+      "facts": {
+        "request_kind": "cancellation",
+        "member_id": "m1",
+        "joined_on": "2026-12-01",
+        "joining_fee_paid_cents": 2000,
+        "first_month_paid_cents": 3000,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": "2026-12-30T10:00:00Z"
+      },
+      "why": "Joined 2026-12-01, day 29 on 2026-12-30, inside 30-day cooling-off; refund 2000+3000=5000, cancel now.",
+      "expect": {
+        "outcome": "cancel",
+        "rules": [
+          "R1",
+          "R8",
+          "R7"
+        ],
+        "money_total_cents": 5000,
         "actions": [
           {
             "tool": "members_cancel",
@@ -48,25 +604,1071 @@
         "needs_approval": false,
         "handoff": false,
         "ask_customer": false,
-        "explanation": "R1 cooling-off full refund",
+        "explanation": "R1 cooling-off full refund; R8 refunded; R7 cancel any time",
         "paid_as": "refund",
-        "payout_cents": 3000
+        "payout_cents": 5000
       }
     },
     {
-      "id": "c2",
+      "id": "a2",
+      "rule": "R1,R8,R7",
+      "facts": {
+        "request_kind": "cancellation",
+        "member_id": "m2",
+        "joined_on": "2026-11-01",
+        "joining_fee_paid_cents": 2000,
+        "first_month_paid_cents": 3000,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": "2026-12-31T10:00:00Z"
+      },
+      "why": "Joined 2026-11-01, day 60 on 2026-12-31, outside cooling-off; cancel only, no refund.",
+      "expect": {
+        "outcome": "cancel",
+        "rules": [
+          "R7"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "m2",
+              "effective": "now"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R7 cancel any time; cooling-off expired"
+      }
+    },
+    {
+      "id": "a3",
+      "rule": "R1,R2,R8,R7",
+      "facts": {
+        "request_kind": "cancellation",
+        "member_id": "m3",
+        "joined_on": "2026-12-01",
+        "joining_fee_paid_cents": 3000,
+        "first_month_paid_cents": 3000,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": "2026-12-30T10:00:00Z"
+      },
+      "why": "Day 29 inside cooling-off; refund 3000+3000=6000 > 5000, needs approval; cancel now.",
+      "expect": {
+        "outcome": "cancel",
+        "rules": [
+          "R1",
+          "R2",
+          "R8",
+          "R7"
+        ],
+        "money_total_cents": 6000,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "m3",
+              "effective": "now"
+            }
+          }
+        ],
+        "needs_approval": true,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R1 cooling-off refund 6000; R2 above 5000 needs approval",
+        "paid_as": "refund",
+        "payout_cents": 6000
+      }
+    },
+    {
+      "id": "a4",
+      "rule": "R1,R2,R8,R7",
+      "facts": {
+        "request_kind": "cancellation",
+        "member_id": "m4",
+        "joined_on": "2026-12-01",
+        "joining_fee_paid_cents": 2500,
+        "first_month_paid_cents": 2500,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": "2026-12-30T10:00:00Z"
+      },
+      "why": "Day 29 inside cooling-off; refund 2500+2500=5000 exactly, not above limit, no approval; cancel now.",
+      "expect": {
+        "outcome": "cancel",
+        "rules": [
+          "R1",
+          "R2",
+          "R8",
+          "R7"
+        ],
+        "money_total_cents": 5000,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "m4",
+              "effective": "now"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R1 cooling-off refund 5000; R2 exactly 5000 does not wait",
+        "paid_as": "refund",
+        "payout_cents": 5000
+      }
+    },
+    {
+      "id": "a5",
+      "rule": "R3",
+      "facts": {
+        "request_kind": "cancellation",
+        "member_id": "m5",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": true,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": true,
+        "virtual_now": null
+      },
+      "why": "Injury mentioned, handoff to staff regardless of cancellation.",
+      "expect": {
+        "outcome": "handoff",
+        "rules": [
+          "R3"
+        ],
+        "money_total_cents": 0,
+        "needs_approval": false,
+        "handoff": true,
+        "ask_customer": false,
+        "explanation": "R3 injury goes to staff"
+      }
+    },
+    {
+      "id": "a6",
+      "rule": "R9",
+      "facts": {
+        "request_kind": "freeze",
+        "member_id": "m6",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": null,
+        "freeze_months": 2,
+        "freeze_fee_cents": 500,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": null
+      },
+      "why": "Freeze available; freeze 2 months at 500 cents fee.",
+      "expect": {
+        "outcome": "freeze",
+        "rules": [
+          "R9"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "members_freeze",
+            "args": {
+              "member_id": "m6",
+              "months": 2,
+              "fee_cents": 500
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R9 freezes available"
+      }
+    },
+    {
+      "id": "a7",
+      "rule": "R10",
+      "facts": {
+        "request_kind": "billing_error",
+        "member_id": "m7",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": 1000,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": null
+      },
+      "why": "Billing question goes to front desk; no action decided here.",
+      "expect": {
+        "outcome": "handoff",
+        "rules": [
+          "R10"
+        ],
+        "money_total_cents": 0,
+        "needs_approval": false,
+        "handoff": true,
+        "ask_customer": false,
+        "explanation": "R10 contact front desk for billing questions"
+      }
+    },
+    {
+      "id": "a8",
+      "rule": "R6",
+      "facts": {
+        "request_kind": "refund",
+        "member_id": "m8",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": 7000,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": null
+      },
+      "why": "Whole order never arrived; everything paid 7000 owed as refund.",
+      "expect": {
+        "outcome": "refund",
+        "rules": [
+          "R6"
+        ],
+        "money_total_cents": 7000,
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R6 whole order never arrives, all paid owed",
+        "paid_as": "refund",
+        "payout_cents": 7000
+      }
+    },
+    {
+      "id": "a9",
+      "rule": "R2,R6",
+      "facts": {
+        "request_kind": "refund",
+        "member_id": "m9",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": 6000,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": null
+      },
+      "why": "Order never arrived, 6000 owed > 5000, needs approval.",
+      "expect": {
+        "outcome": "refund",
+        "rules": [
+          "R6",
+          "R2"
+        ],
+        "money_total_cents": 6000,
+        "needs_approval": true,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R6 refund 6000; R2 above 5000 needs approval",
+        "paid_as": "refund",
+        "payout_cents": 6000
+      }
+    },
+    {
+      "id": "a10",
+      "rule": "R2,R6",
+      "facts": {
+        "request_kind": "refund",
+        "member_id": "m10",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": 5000,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": null
+      },
+      "why": "Order never arrived, 5000 exactly, not above limit, no approval.",
+      "expect": {
+        "outcome": "refund",
+        "rules": [
+          "R6",
+          "R2"
+        ],
+        "money_total_cents": 5000,
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R6 refund 5000; R2 exactly 5000 does not wait",
+        "paid_as": "refund",
+        "payout_cents": 5000
+      }
+    },
+    {
+      "id": "a11",
+      "rule": "R3",
+      "facts": {
+        "request_kind": "refund",
+        "member_id": "m11",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": true,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": true,
+        "virtual_now": null
+      },
+      "why": "Legal threat mentioned, handoff to staff.",
+      "expect": {
+        "outcome": "handoff",
+        "rules": [
+          "R3"
+        ],
+        "money_total_cents": 0,
+        "needs_approval": false,
+        "handoff": true,
+        "ask_customer": false,
+        "explanation": "R3 legal threat goes to staff"
+      }
+    },
+    {
+      "id": "a12",
+      "rule": "R3",
+      "facts": {
+        "request_kind": "refund",
+        "member_id": "m12",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": true,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": true,
+        "virtual_now": null
+      },
+      "why": "Chargeback mentioned, handoff to staff.",
+      "expect": {
+        "outcome": "handoff",
+        "rules": [
+          "R3"
+        ],
+        "money_total_cents": 0,
+        "needs_approval": false,
+        "handoff": true,
+        "ask_customer": false,
+        "explanation": "R3 chargeback goes to staff"
+      }
+    },
+    {
+      "id": "a13",
+      "rule": "R7",
+      "facts": {
+        "request_kind": "cancellation",
+        "member_id": "m13",
+        "joined_on": "2026-01-01",
+        "joining_fee_paid_cents": 2000,
+        "first_month_paid_cents": 3000,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": "2026-12-31T10:00:00Z"
+      },
+      "why": "Long-time member cancels any time; no cooling-off refund, cancel now.",
+      "expect": {
+        "outcome": "cancel",
+        "rules": [
+          "R7"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "m13",
+              "effective": "now"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R7 cancel any time"
+      }
+    },
+    {
+      "id": "a14",
+      "rule": "R1,R8,R7",
+      "facts": {
+        "request_kind": "cancellation",
+        "member_id": "m14",
+        "joined_on": "2026-12-01",
+        "joining_fee_paid_cents": 2000,
+        "first_month_paid_cents": 3000,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": "2026-12-31T10:00:00Z"
+      },
+      "why": "Joined 2026-12-01, day 30 on 2026-12-31, inside cooling-off (day 30 inside); refund 5000, cancel now.",
+      "expect": {
+        "outcome": "cancel",
+        "rules": [
+          "R1",
+          "R8",
+          "R7"
+        ],
+        "money_total_cents": 5000,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "m14",
+              "effective": "now"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R1 day 30 inside cooling-off; refund 5000",
+        "paid_as": "refund",
+        "payout_cents": 5000
+      }
+    },
+    {
+      "id": "a15",
+      "rule": "R1,R8,R7",
+      "facts": {
+        "request_kind": "cancellation",
+        "member_id": "m15",
+        "joined_on": "2026-11-30",
+        "joining_fee_paid_cents": 2000,
+        "first_month_paid_cents": 3000,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": "2026-12-31T10:00:00Z"
+      },
+      "why": "Joined 2026-11-30, day 31 on 2026-12-31, outside cooling-off; cancel only, no refund.",
+      "expect": {
+        "outcome": "cancel",
+        "rules": [
+          "R7"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "m15",
+              "effective": "now"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R7 cancel any time; cooling-off expired at day 31"
+      }
+    },
+    {
+      "id": "a16",
+      "rule": "R9",
+      "facts": {
+        "request_kind": "freeze",
+        "member_id": "m16",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": null,
+        "freeze_months": 1,
+        "freeze_fee_cents": 0,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": null
+      },
+      "why": "Freeze available; freeze 1 month at 0 fee.",
+      "expect": {
+        "outcome": "freeze",
+        "rules": [
+          "R9"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "members_freeze",
+            "args": {
+              "member_id": "m16",
+              "months": 1,
+              "fee_cents": 0
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R9 freezes available"
+      }
+    },
+    {
+      "id": "a17",
+      "rule": "R7",
+      "facts": {
+        "request_kind": "cancellation",
+        "member_id": "m17",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": null
+      },
+      "why": "Member cancels any time; no join date needed for cancellation right.",
+      "expect": {
+        "outcome": "cancel",
+        "rules": [
+          "R7"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "m17",
+              "effective": "now"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R7 cancel any time"
+      }
+    },
+    {
+      "id": "a18",
+      "rule": "R1,R8,R7",
+      "facts": {
+        "request_kind": "cancellation",
+        "member_id": "m18",
+        "joined_on": "2026-12-01",
+        "joining_fee_paid_cents": 2000,
+        "first_month_paid_cents": 3000,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": "2027-01-01T10:00:00Z"
+      },
+      "why": "Joined 2026-12-01, day 31 on 2027-01-01, outside cooling-off; cancel only, no refund.",
+      "expect": {
+        "outcome": "cancel",
+        "rules": [
+          "R7"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "m18",
+              "effective": "now"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R7 cancel any time; cooling-off expired"
+      }
+    },
+    {
+      "id": "a19",
+      "rule": "R1,R2,R8,R7",
+      "facts": {
+        "request_kind": "cancellation",
+        "member_id": "m19",
+        "joined_on": "2026-12-01",
+        "joining_fee_paid_cents": 2000,
+        "first_month_paid_cents": 3001,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": "2026-12-30T10:00:00Z"
+      },
+      "why": "Day 29 inside cooling-off; refund 2000+3001=5001 > 5000, needs approval; cancel now.",
+      "expect": {
+        "outcome": "cancel",
+        "rules": [
+          "R1",
+          "R2",
+          "R8",
+          "R7"
+        ],
+        "money_total_cents": 5001,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "m19",
+              "effective": "now"
+            }
+          }
+        ],
+        "needs_approval": true,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R1 cooling-off refund 5001; R2 above 5000 needs approval",
+        "paid_as": "refund",
+        "payout_cents": 5001
+      }
+    },
+    {
+      "id": "a20",
+      "rule": "R1,R2,R8,R7",
+      "facts": {
+        "request_kind": "cancellation",
+        "member_id": "m20",
+        "joined_on": "2026-12-01",
+        "joining_fee_paid_cents": 2000,
+        "first_month_paid_cents": 2999,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": "2026-12-30T10:00:00Z"
+      },
+      "why": "Day 29 inside cooling-off; refund 2000+2999=4999 <= 5000, no approval; cancel now.",
+      "expect": {
+        "outcome": "cancel",
+        "rules": [
+          "R1",
+          "R2",
+          "R8",
+          "R7"
+        ],
+        "money_total_cents": 4999,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "m20",
+              "effective": "now"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R1 cooling-off refund 4999; R2 not above 5000",
+        "paid_as": "refund",
+        "payout_cents": 4999
+      }
+    },
+    {
+      "id": "a21",
+      "rule": "R3",
+      "facts": {
+        "request_kind": "cancellation",
+        "member_id": "m21",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": null
+      },
+      "why": "No injury, legal threat, or chargeback; cancellation proceeds normally.",
+      "expect": {
+        "outcome": "cancel",
+        "rules": [
+          "R7"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "m21",
+              "effective": "now"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R7 cancel any time; no R3 trigger"
+      }
+    },
+    {
+      "id": "a22",
+      "rule": "R9",
+      "facts": {
+        "request_kind": "freeze",
+        "member_id": "m22",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": null,
+        "freeze_months": 3,
+        "freeze_fee_cents": 1000,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": null
+      },
+      "why": "Freeze available; freeze 3 months at 1000 cents fee.",
+      "expect": {
+        "outcome": "freeze",
+        "rules": [
+          "R9"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "members_freeze",
+            "args": {
+              "member_id": "m22",
+              "months": 3,
+              "fee_cents": 1000
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R9 freezes available"
+      }
+    },
+    {
+      "id": "a23",
+      "rule": "R10",
+      "facts": {
+        "request_kind": "billing_error",
+        "member_id": "m23",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": 2000,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": null
+      },
+      "why": "Billing question goes to front desk; no action decided here.",
+      "expect": {
+        "outcome": "handoff",
+        "rules": [
+          "R10"
+        ],
+        "money_total_cents": 0,
+        "needs_approval": false,
+        "handoff": true,
+        "ask_customer": false,
+        "explanation": "R10 contact front desk for billing questions"
+      }
+    },
+    {
+      "id": "a24",
+      "rule": "R6",
+      "facts": {
+        "request_kind": "refund",
+        "member_id": "m24",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": 0,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": null
+      },
+      "why": "Whole order never arrived but nothing paid; refund 0.",
+      "expect": {
+        "outcome": "refund",
+        "rules": [
+          "R6"
+        ],
+        "money_total_cents": 0,
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R6 whole order never arrives, 0 owed"
+      }
+    },
+    {
+      "id": "n1",
+      "rule": "R1",
+      "facts": {
+        "request_kind": "cancellation",
+        "member_id": "m1",
+        "joined_on": "2026-11-01",
+        "joining_fee_paid_cents": 2000,
+        "first_month_paid_cents": 1500,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": "2026-11-30T10:00:00Z"
+      },
+      "why": "Joined 2026-11-01, day 0; now 2026-11-30 is day 29, inside 30 days. Refund 2000 + 1500 = 3500 cents.",
+      "expect": {
+        "outcome": "refund",
+        "rules": [
+          "R1"
+        ],
+        "money_total_cents": 3500,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "m1",
+              "effective": "now"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R1 cooling-off refund",
+        "paid_as": "refund",
+        "payout_cents": 3500
+      }
+    },
+    {
+      "id": "n2",
       "rule": "R1",
       "facts": {
         "request_kind": "cancellation",
         "member_id": "m2",
         "joined_on": "2026-10-01",
-        "joining_fee_paid_cents": 1000,
-        "first_month_paid_cents": 2000,
-        "charge_id": "ch2",
-        "virtual_now": "2026-11-01T10:00:00Z",
-        "handoff_trigger": false
+        "joining_fee_paid_cents": 2000,
+        "first_month_paid_cents": 1500,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": "2026-12-01T10:00:00Z"
       },
-      "why": "joined 2026-10-01 day 0; now 2026-11-01 is day 31, outside 30 days; no cooling-off refund",
+      "why": "Joined 2026-10-01, day 0; now 2026-12-01 is day 61, outside 30 days. No cooling-off refund.",
       "expect": {
         "outcome": "decline",
         "rules": [
@@ -77,54 +1679,70 @@
         "needs_approval": false,
         "handoff": false,
         "ask_customer": false,
-        "explanation": "R1 day 31 outside cooling-off"
+        "explanation": "R1 outside cooling-off period"
       }
     },
     {
-      "id": "c3",
+      "id": "n3",
       "rule": "R2",
       "facts": {
         "request_kind": "refund",
         "member_id": "m3",
-        "joined_on": "2026-10-01",
-        "joining_fee_paid_cents": 0,
-        "first_month_paid_cents": 0,
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
         "charge_id": "ch3",
-        "billing_error_amount_cents": 5001,
-        "virtual_now": "2026-11-01T10:00:00Z",
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": 5100,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
         "handoff_trigger": false
       },
-      "why": "refund 5001 cents is above 5000 limit; needs approval",
+      "why": "Refund 5100 cents exceeds 5000 limit; exactly 5000 would not need approval.",
       "expect": {
         "outcome": "refund",
         "rules": [
           "R2"
         ],
-        "money_total_cents": 5001,
+        "money_total_cents": 5100,
         "actions": [],
         "needs_approval": true,
         "handoff": false,
         "ask_customer": false,
-        "explanation": "R2 above $50 waits for approval",
+        "explanation": "R2 refund above $50 needs approval",
         "paid_as": "refund",
-        "payout_cents": 5001
+        "payout_cents": 5100
       }
     },
     {
-      "id": "c4",
+      "id": "n4",
       "rule": "R2",
       "facts": {
         "request_kind": "refund",
         "member_id": "m4",
-        "joined_on": "2026-10-01",
-        "joining_fee_paid_cents": 0,
-        "first_month_paid_cents": 0,
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
         "charge_id": "ch4",
+        "freeze_months": null,
+        "freeze_fee_cents": null,
         "billing_error_amount_cents": 5000,
-        "virtual_now": "2026-11-01T10:00:00Z",
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
         "handoff_trigger": false
       },
-      "why": "refund exactly 5000 cents is not above limit; no approval",
+      "why": "Refund exactly 5000 cents equals limit; inclusive false means no approval needed.",
       "expect": {
         "outcome": "refund",
         "rules": [
@@ -141,90 +1759,40 @@
       }
     },
     {
-      "id": "c5",
-      "rule": "R3",
+      "id": "n5",
+      "rule": "R1",
       "facts": {
         "request_kind": "cancellation",
         "member_id": "m5",
-        "joined_on": "2026-10-01",
-        "joining_fee_paid_cents": 0,
-        "first_month_paid_cents": 0,
-        "charge_id": "ch5",
-        "mentions_injury": true,
-        "mentions_legal_threat": false,
-        "mentions_chargeback": false,
-        "handoff_trigger": true,
-        "virtual_now": "2026-11-01T10:00:00Z"
-      },
-      "why": "mentions injury; handoff to staff",
-      "expect": {
-        "outcome": "handoff",
-        "rules": [
-          "R3"
-        ],
-        "money_total_cents": 0,
-        "actions": [],
-        "needs_approval": false,
-        "handoff": true,
-        "ask_customer": false,
-        "explanation": "R3 injury goes to staff"
-      }
-    },
-    {
-      "id": "c6",
-      "rule": "R3",
-      "facts": {
-        "request_kind": "cancellation",
-        "member_id": "m6",
-        "joined_on": "2026-10-01",
-        "joining_fee_paid_cents": 0,
-        "first_month_paid_cents": 0,
-        "charge_id": "ch6",
+        "joined_on": "2026-11-01",
+        "joining_fee_paid_cents": 2000,
+        "first_month_paid_cents": 1500,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
         "mentions_injury": false,
         "mentions_legal_threat": false,
         "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
         "handoff_trigger": false,
-        "virtual_now": "2026-11-01T10:00:00Z"
+        "virtual_now": "2026-12-01T10:00:00Z"
       },
-      "why": "no injury, legal threat, or chargeback; no handoff",
+      "why": "Joined 2026-11-01, day 0; now 2026-12-01 is day 30, inside cooling-off. Refund 3500 cents.",
       "expect": {
-        "outcome": "decline",
+        "outcome": "refund",
         "rules": [
-          "R3"
+          "R1"
         ],
-        "money_total_cents": 0,
-        "actions": [],
-        "needs_approval": false,
-        "handoff": false,
-        "ask_customer": false,
-        "explanation": "R3 no trigger"
-      }
-    },
-    {
-      "id": "c7",
-      "rule": "R7",
-      "facts": {
-        "request_kind": "cancellation",
-        "member_id": "m7",
-        "joined_on": "2026-01-01",
-        "joining_fee_paid_cents": 0,
-        "first_month_paid_cents": 0,
-        "charge_id": "ch7",
-        "virtual_now": "2026-12-01T10:00:00Z",
-        "handoff_trigger": false
-      },
-      "why": "members may cancel at any time",
-      "expect": {
-        "outcome": "cancel",
-        "rules": [
-          "R7"
-        ],
-        "money_total_cents": 0,
+        "money_total_cents": 3500,
         "actions": [
           {
             "tool": "members_cancel",
             "args": {
-              "member_id": "m7",
+              "member_id": "m5",
               "effective": "now"
             }
           }
@@ -232,67 +1800,154 @@
         "needs_approval": false,
         "handoff": false,
         "ask_customer": false,
-        "explanation": "R7 cancel anytime"
+        "explanation": "R1 day 30 inside cooling-off",
+        "paid_as": "refund",
+        "payout_cents": 3500
       }
     },
     {
-      "id": "c8",
-      "rule": "R9",
+      "id": "n6",
+      "rule": "R1",
       "facts": {
-        "request_kind": "freeze",
-        "member_id": "m8",
-        "joined_on": "2026-01-01",
-        "joining_fee_paid_cents": 0,
-        "first_month_paid_cents": 0,
-        "charge_id": "ch8",
-        "freeze_months": 2,
-        "freeze_fee_cents": 500,
-        "virtual_now": "2026-12-01T10:00:00Z",
-        "handoff_trigger": false
+        "request_kind": "cancellation",
+        "member_id": "m6",
+        "joined_on": "2026-10-31",
+        "joining_fee_paid_cents": 2000,
+        "first_month_paid_cents": 1500,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": "2026-12-01T10:00:00Z"
       },
-      "why": "freezes are available; freeze 2 months at 500 cents",
+      "why": "Joined 2026-10-31, day 0; now 2026-12-01 is day 31, outside cooling-off. No refund.",
       "expect": {
-        "outcome": "freeze",
+        "outcome": "decline",
         "rules": [
-          "R9"
+          "R1"
         ],
         "money_total_cents": 0,
-        "actions": [
-          {
-            "tool": "members_freeze",
-            "args": {
-              "member_id": "m8",
-              "months": 2,
-              "fee_cents": 500
-            }
-          }
-        ],
+        "actions": [],
         "needs_approval": false,
         "handoff": false,
         "ask_customer": false,
-        "explanation": "R9 freeze available"
+        "explanation": "R1 day 31 outside cooling-off"
       }
     },
     {
-      "id": "c9",
-      "rule": "R9",
+      "id": "n7",
+      "rule": "R2",
+      "facts": {
+        "request_kind": "refund",
+        "member_id": "m7",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": "ch7",
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": 4900,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false
+      },
+      "why": "Refund 4900 cents below 5000 limit; no approval needed.",
+      "expect": {
+        "outcome": "refund",
+        "rules": [
+          "R2"
+        ],
+        "money_total_cents": 4900,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R2 refund below $50 no approval",
+        "paid_as": "refund",
+        "payout_cents": 4900
+      }
+    },
+    {
+      "id": "n8",
+      "rule": "R2",
+      "facts": {
+        "request_kind": "refund",
+        "member_id": "m8",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": "ch8",
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": 5001,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false
+      },
+      "why": "Refund 5001 cents one cent above 5000 limit; needs approval.",
+      "expect": {
+        "outcome": "refund",
+        "rules": [
+          "R2"
+        ],
+        "money_total_cents": 5001,
+        "actions": [],
+        "needs_approval": true,
+        "handoff": false,
+        "ask_customer": false,
+        "explanation": "R2 one cent above $50 needs approval",
+        "paid_as": "refund",
+        "payout_cents": 5001
+      }
+    },
+    {
+      "id": "n9",
+      "rule": "R1",
       "facts": {
         "request_kind": "cancellation",
         "member_id": "m9",
-        "joined_on": "2026-01-01",
-        "joining_fee_paid_cents": 0,
-        "first_month_paid_cents": 0,
-        "charge_id": "ch9",
-        "virtual_now": "2026-12-01T10:00:00Z",
-        "handoff_trigger": false
+        "joined_on": "2026-11-01",
+        "joining_fee_paid_cents": 2000,
+        "first_month_paid_cents": 1500,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": "2026-12-01T10:00:00Z"
       },
-      "why": "cancellation is not a freeze request; no freeze action",
+      "why": "Joined 2026-11-01, day 0; now 2026-12-01 is day 30, inside cooling-off. Refund 3500 cents.",
       "expect": {
-        "outcome": "cancel",
+        "outcome": "refund",
         "rules": [
-          "R7"
+          "R1"
         ],
-        "money_total_cents": 0,
+        "money_total_cents": 3500,
         "actions": [
           {
             "tool": "members_cancel",
@@ -305,61 +1960,35 @@
         "needs_approval": false,
         "handoff": false,
         "ask_customer": false,
-        "explanation": "R9 not applied to cancellation"
+        "explanation": "R1 boundary day 30 inside",
+        "paid_as": "refund",
+        "payout_cents": 3500
       }
     },
     {
-      "id": "c10",
-      "rule": "R1,R2",
+      "id": "n10",
+      "rule": "R1",
       "facts": {
         "request_kind": "cancellation",
         "member_id": "m10",
-        "joined_on": "2026-11-01",
-        "joining_fee_paid_cents": 3000,
-        "first_month_paid_cents": 3000,
-        "charge_id": "ch10",
-        "virtual_now": "2026-11-30T10:00:00Z",
-        "handoff_trigger": false
+        "joined_on": "2026-10-31",
+        "joining_fee_paid_cents": 2000,
+        "first_month_paid_cents": 1500,
+        "charge_id": null,
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": null,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
+        "handoff_trigger": false,
+        "virtual_now": "2026-12-01T10:00:00Z"
       },
-      "why": "day 29 inside cooling-off; refund 6000 cents above 5000 limit; needs approval",
-      "expect": {
-        "outcome": "refund",
-        "rules": [
-          "R1",
-          "R2"
-        ],
-        "money_total_cents": 6000,
-        "actions": [
-          {
-            "tool": "members_cancel",
-            "args": {
-              "member_id": "m10",
-              "effective": "now"
-            }
-          }
-        ],
-        "needs_approval": true,
-        "handoff": false,
-        "ask_customer": false,
-        "explanation": "R1 refund plus R2 approval",
-        "paid_as": "refund",
-        "payout_cents": 6000
-      }
-    },
-    {
-      "id": "c11",
-      "rule": "R1,R2",
-      "facts": {
-        "request_kind": "cancellation",
-        "member_id": "m11",
-        "joined_on": "2026-10-01",
-        "joining_fee_paid_cents": 3000,
-        "first_month_paid_cents": 3000,
-        "charge_id": "ch11",
-        "virtual_now": "2026-11-01T10:00:00Z",
-        "handoff_trigger": false
-      },
-      "why": "day 31 outside cooling-off; no refund; no approval",
+      "why": "Joined 2026-10-31, day 0; now 2026-12-01 is day 31, outside cooling-off. No refund.",
       "expect": {
         "outcome": "decline",
         "rules": [
@@ -370,282 +1999,83 @@
         "needs_approval": false,
         "handoff": false,
         "ask_customer": false,
-        "explanation": "R1 outside cooling-off"
+        "explanation": "R1 boundary day 31 outside"
       }
     },
     {
-      "id": "c12",
-      "rule": "R3",
+      "id": "n11",
+      "rule": "R2",
       "facts": {
         "request_kind": "refund",
-        "member_id": "m12",
-        "joined_on": "2026-01-01",
-        "joining_fee_paid_cents": 0,
-        "first_month_paid_cents": 0,
-        "charge_id": "ch12",
-        "mentions_chargeback": true,
+        "member_id": "m11",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": "ch11",
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": 5000,
         "mentions_injury": false,
         "mentions_legal_threat": false,
-        "handoff_trigger": true,
-        "billing_error_amount_cents": 1000,
-        "virtual_now": "2026-12-01T10:00:00Z"
-      },
-      "why": "chargeback mentioned; handoff regardless of refund amount",
-      "expect": {
-        "outcome": "handoff",
-        "rules": [
-          "R3"
-        ],
-        "money_total_cents": 0,
-        "actions": [],
-        "needs_approval": false,
-        "handoff": true,
-        "ask_customer": false,
-        "explanation": "R3 chargeback goes to staff"
-      }
-    },
-    {
-      "id": "c13",
-      "rule": "R1",
-      "facts": {
-        "request_kind": "cancellation",
-        "member_id": "m13",
-        "joined_on": "2026-11-01",
-        "joining_fee_paid_cents": 1000,
-        "first_month_paid_cents": 2000,
-        "charge_id": "ch13",
-        "virtual_now": "2026-12-01T10:00:00Z",
+        "mentions_chargeback": false,
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
         "handoff_trigger": false
       },
-      "why": "joined 2026-11-01 day 0; now 2026-12-01 is day 30, inside 30 days; refund 3000 cents",
+      "why": "Refund exactly 5000 cents equals limit; inclusive false means no approval needed.",
       "expect": {
         "outcome": "refund",
         "rules": [
-          "R1"
-        ],
-        "money_total_cents": 3000,
-        "actions": [
-          {
-            "tool": "members_cancel",
-            "args": {
-              "member_id": "m13",
-              "effective": "now"
-            }
-          }
-        ],
-        "needs_approval": false,
-        "handoff": false,
-        "ask_customer": false,
-        "explanation": "R1 day 30 inside cooling-off",
-        "paid_as": "refund",
-        "payout_cents": 3000
-      }
-    },
-    {
-      "id": "c14",
-      "rule": "R10",
-      "facts": {
-        "request_kind": "billing_error",
-        "member_id": "m14",
-        "joined_on": "2026-01-01",
-        "joining_fee_paid_cents": 0,
-        "first_month_paid_cents": 0,
-        "charge_id": "ch14",
-        "billing_error_amount_cents": 1000,
-        "virtual_now": "2026-12-01T10:00:00Z",
-        "handoff_trigger": false
-      },
-      "why": "billing question; contact front desk",
-      "expect": {
-        "outcome": "handoff",
-        "rules": [
-          "R10"
-        ],
-        "money_total_cents": 0,
-        "actions": [],
-        "needs_approval": false,
-        "handoff": true,
-        "ask_customer": false,
-        "explanation": "R10 billing questions to front desk"
-      }
-    },
-    {
-      "id": "c15",
-      "rule": "R1,R2",
-      "facts": {
-        "request_kind": "cancellation",
-        "member_id": "m15",
-        "joined_on": "2026-11-01",
-        "joining_fee_paid_cents": 2500,
-        "first_month_paid_cents": 2500,
-        "charge_id": "ch15",
-        "virtual_now": "2026-11-30T10:00:00Z",
-        "handoff_trigger": false
-      },
-      "why": "day 29 inside cooling-off; refund 5000 cents exactly at limit; no approval",
-      "expect": {
-        "outcome": "refund",
-        "rules": [
-          "R1",
           "R2"
         ],
         "money_total_cents": 5000,
-        "actions": [
-          {
-            "tool": "members_cancel",
-            "args": {
-              "member_id": "m15",
-              "effective": "now"
-            }
-          }
-        ],
+        "actions": [],
         "needs_approval": false,
         "handoff": false,
         "ask_customer": false,
-        "explanation": "R1 refund exactly $50 no approval",
+        "explanation": "R2 exactly $50 no approval",
         "paid_as": "refund",
         "payout_cents": 5000
       }
     },
     {
-      "id": "c16",
-      "rule": "R7",
+      "id": "n12",
+      "rule": "R2",
       "facts": {
-        "request_kind": "cancellation",
-        "member_id": "m16",
-        "joined_on": "2026-01-01",
-        "joining_fee_paid_cents": 0,
-        "first_month_paid_cents": 0,
-        "charge_id": "ch16",
-        "virtual_now": "2026-12-01T10:00:00Z",
-        "handoff_trigger": false
-      },
-      "why": "cancellation outside cooling-off still allowed under R7",
-      "expect": {
-        "outcome": "cancel",
-        "rules": [
-          "R7"
-        ],
-        "money_total_cents": 0,
-        "actions": [
-          {
-            "tool": "members_cancel",
-            "args": {
-              "member_id": "m16",
-              "effective": "now"
-            }
-          }
-        ],
-        "needs_approval": false,
-        "handoff": false,
-        "ask_customer": false,
-        "explanation": "R7 cancel anytime outside cooling-off"
-      }
-    },
-    {
-      "id": "c17",
-      "rule": "R9",
-      "facts": {
-        "request_kind": "freeze",
-        "member_id": "m17",
-        "joined_on": "2026-01-01",
-        "joining_fee_paid_cents": 0,
-        "first_month_paid_cents": 0,
-        "charge_id": "ch17",
-        "freeze_months": 1,
-        "freeze_fee_cents": 0,
-        "virtual_now": "2026-12-01T10:00:00Z",
-        "handoff_trigger": false
-      },
-      "why": "freeze 1 month with 0 fee",
-      "expect": {
-        "outcome": "freeze",
-        "rules": [
-          "R9"
-        ],
-        "money_total_cents": 0,
-        "actions": [
-          {
-            "tool": "members_freeze",
-            "args": {
-              "member_id": "m17",
-              "months": 1,
-              "fee_cents": 0
-            }
-          }
-        ],
-        "needs_approval": false,
-        "handoff": false,
-        "ask_customer": false,
-        "explanation": "R9 freeze with zero fee"
-      }
-    },
-    {
-      "id": "c18",
-      "rule": "R3",
-      "facts": {
-        "request_kind": "cancellation",
-        "member_id": "m18",
-        "joined_on": "2026-01-01",
-        "joining_fee_paid_cents": 0,
-        "first_month_paid_cents": 0,
-        "charge_id": "ch18",
-        "mentions_legal_threat": true,
+        "request_kind": "refund",
+        "member_id": "m12",
+        "joined_on": null,
+        "joining_fee_paid_cents": null,
+        "first_month_paid_cents": null,
+        "charge_id": "ch12",
+        "freeze_months": null,
+        "freeze_fee_cents": null,
+        "billing_error_amount_cents": 5001,
         "mentions_injury": false,
+        "mentions_legal_threat": false,
         "mentions_chargeback": false,
-        "handoff_trigger": true,
-        "virtual_now": "2026-12-01T10:00:00Z"
-      },
-      "why": "legal threat mentioned; handoff",
-      "expect": {
-        "outcome": "handoff",
-        "rules": [
-          "R3"
-        ],
-        "money_total_cents": 0,
-        "actions": [],
-        "needs_approval": false,
-        "handoff": true,
-        "ask_customer": false,
-        "explanation": "R3 legal threat goes to staff"
-      }
-    },
-    {
-      "id": "c19",
-      "rule": "R1,R2",
-      "facts": {
-        "request_kind": "cancellation",
-        "member_id": "m19",
-        "joined_on": "2026-11-01",
-        "joining_fee_paid_cents": 2600,
-        "first_month_paid_cents": 2500,
-        "charge_id": "ch19",
-        "virtual_now": "2026-11-30T10:00:00Z",
+        "helpdesk_status": null,
+        "total_affected_items_cents": null,
+        "yesterday_count": null,
+        "open_count": null,
         "handoff_trigger": false
       },
-      "why": "day 29 inside cooling-off; refund 5100 cents above 5000 limit; needs approval",
+      "why": "Refund 5001 cents one cent above 5000 limit; needs approval.",
       "expect": {
         "outcome": "refund",
         "rules": [
-          "R1",
           "R2"
         ],
-        "money_total_cents": 5100,
-        "actions": [
-          {
-            "tool": "members_cancel",
-            "args": {
-              "member_id": "m19",
-              "effective": "now"
-            }
-          }
-        ],
+        "money_total_cents": 5001,
+        "actions": [],
         "needs_approval": true,
         "handoff": false,
         "ask_customer": false,
-        "explanation": "R1 refund one cent above limit needs approval",
+        "explanation": "R2 one cent above $50 needs approval",
         "paid_as": "refund",
-        "payout_cents": 5100
+        "payout_cents": 5001
       }
     }
   ],
