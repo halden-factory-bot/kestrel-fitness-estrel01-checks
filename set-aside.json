@@ -1,35 +1,87 @@
 {
   "set_aside_by_referee": [
     {
-      "id": "c1",
-      "why": "Code correctly refunds within cooling-off and no approval needed; missing cancel action is a separate execution gap, not a rule disagreement.",
+      "id": "c13",
+      "why": "R5 is a retry rule, not a case decision; code correctly declined and set no approval/handoff. Check's money_total 0 conflicts with its own decline/no-action outcome.",
+      "attempt": 1
+    },
+    {
+      "id": "c14",
+      "why": "R4 is a scheduled summary, not a case decision; code correctly declined with no approval/handoff. Check's handoff=true contradicts its own decline/no-action outcome.",
+      "attempt": 1
+    },
+    {
+      "id": "c20",
+      "why": "R7 permits cancellation at any time; code correctly cancelled with no approval/handoff. Check's decline misreads R7.",
+      "attempt": 1
+    },
+    {
+      "id": "a6",
+      "why": "R9 permits the freeze; code correctly executed it. Check's money_total 0 conflicts with its own action charging a 500-cent fee.",
+      "attempt": 1
+    },
+    {
+      "id": "a8",
+      "why": "R6 refund of 7000 cents exceeds the 5000-cent approval limit (R2 inclusive=false), so code correctly flagged needs_approval=true. Check's needs_approval=false misreads R2.",
+      "attempt": 1
+    },
+    {
+      "id": "a22",
+      "why": "R9 permits the freeze; code correctly executed it. Check's money_total 0 conflicts with its own action charging a 1000-cent fee.",
+      "attempt": 1
+    },
+    {
+      "id": "n2",
+      "why": "Joined 2026-10-01; 2026-10-31 is day 30, so 2026-12-01 is day 61, outside cooling-off. Code correctly cancels with no refund.",
       "attempt": 2
     },
     {
-      "id": "c2",
-      "why": "Day 31 is outside cooling-off so no refund; code still processes cancellation per R7, which the check did not forbid.",
+      "id": "n6",
+      "why": "Joined 2026-10-31; 2026-11-30 is day 30, so 2026-12-01 is day 31, outside cooling-off. Code correctly cancels with no refund.",
       "attempt": 2
     },
     {
-      "id": "c4",
-      "why": "Exactly 5000 cents does not need approval; code matches the check on all rule-relevant fields.",
-      "attempt": 2
-    },
-    {
-      "id": "c8",
-      "why": "R9 makes freezes available and the 500-cent fee is money involved; code's money_total_cents=500 is more complete than the check's 0, and no rule contradicts it.",
-      "attempt": 2
-    },
-    {
-      "id": "c10",
-      "why": "Day 29 is inside cooling-off, refund 6000 cents needs approval; code matches all rule-relevant fields; missing cancel action is an execution gap.",
-      "attempt": 2
-    },
-    {
-      "id": "c11",
-      "why": "Day 31 is outside cooling-off so no refund; code still processes cancellation per R7, which the check did not forbid.",
+      "id": "n10",
+      "why": "Joined 2026-10-31; 2026-12-01 is day 31, outside cooling-off. Code correctly cancels with no refund.",
       "attempt": 2
     }
   ],
-  "off_schema": []
+  "off_schema": [
+    {
+      "id": "c1",
+      "unknown": [
+        "virtual_now missing beside a date"
+      ]
+    },
+    {
+      "id": "c2",
+      "unknown": [
+        "virtual_now missing beside a date"
+      ]
+    },
+    {
+      "id": "c3",
+      "unknown": [
+        "virtual_now missing beside a date"
+      ]
+    },
+    {
+      "id": "c9",
+      "unknown": [
+        "virtual_now missing beside a date"
+      ]
+    },
+    {
+      "id": "c15",
+      "unknown": [
+        "virtual_now missing beside a date"
+      ]
+    },
+    {
+      "id": "c17",
+      "unknown": [
+        "virtual_now missing beside a date"
+      ]
+    }
+  ]
 }
